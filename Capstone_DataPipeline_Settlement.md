@@ -32,11 +32,11 @@ By the end of this challenge, you will be able to:
 ---
 >#### Setup & API Key Callout
 
->* **What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and f`inancial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
+> * **What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and f`inancial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
 
->* **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
+> * **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
 
->* **Architectural Parallel `(FredReader)`** Keep your coding and calculations focused on `MASSIVEReader` for this capstone, but note that `FredReader` shares the same `fq` initialization, local caching, vaulted key handling, and `clear_cache()` design pattern.
+> * **Architectural Parallel `(FredReader)`** Keep your coding and calculations focused on `MASSIVEReader` for this capstone, but note that `FredReader` shares the same `fq` initialization, local caching, vaulted key handling, and `clear_cache()` design pattern.
 ---
 >#### Hints
 
@@ -44,7 +44,7 @@ By the end of this challenge, you will be able to:
 
 >* **agination Past 50,000 Rows:** If a pull pauses or finishes in chunks, simply re-run the exact same `get_futures_data(...)` call. `MASSIVEReader` uses its local cache to pick up where it left off rather than starting from scratch.
 
->* **Safe Cache Inspection:** When `massive_data.clear_cache('ESZ6')` opens its interactive prompt, cancelling (e.g., entering 0 or declining deletion) lets you inspect the matching files without accidentally deleting data needed later in the project.
+> * **Safe Cache Inspection:** When `massive_data.clear_cache('ESZ6')` opens its interactive prompt, cancelling (e.g., entering 0 or declining deletion) lets you inspect the matching files without accidentally deleting data needed later in the project.
 
 ---
 
@@ -58,8 +58,8 @@ By the end of this challenge, you will be able to:
 ---
 >### **Hints**
 
->* **Daily Changes & Missing First Row:** Calling `.diff()` on `df_dec_2026['settlement_price']` creates a `NaN` in the first row because there is no prior day in the slice. Pandas `.sum()` ignores `NaN` values by default.  
->* **Notional vs. Margin:** Check the first settlement price in your window  when comparing dollar gain to initial contract size. Keep margin interest separate from price-change margin P\&L as noted in the notebook.  
+> * **Daily Changes & Missing First Row:** Calling `.diff()` on `df_dec_2026['settlement_price']` creates a `NaN` in the first row because there is no prior day in the slice. Pandas `.sum()` ignores `NaN` values by default.  
+> * **Notional vs. Margin:** Check the first settlement price in your window  when comparing dollar gain to initial contract size. Keep margin interest separate from price-change margin P\&L as noted in the notebook.  
 >* **Cash vs. Futures Intuition:** Think about where your cash sits in each trade.
 ---
 ---
@@ -71,9 +71,9 @@ By the end of this challenge, you will be able to:
 
 ---
 >### **Hints**
->* **Date Math & `np.where`:** Convert `reference_start` with `pd.to_datetime('2026-09-16')` so `(df_sofr_sep_2026.index - reference_start).days` gives integer days before applying `np.where(df_sofr_sep_2026.index < reference_start, 0, days_elapsed 91)`.  
->* **Percentages vs. Decimals:** A rate like `3.6375%` equals `0.036375` in dollar interest calculations (`$1,000,000 * 0.036375 * (91 / 360) = $9,194.79`). Adding `$81.25` in futures margin gain gives `$9,276.04`, which annualizes to `3.67%` (`(9276.04 / 1000000) * (360 / 91)`), matching the March 10 implied rate (`100 - 96.3300 = 3.67%`).  
->* **Connecting Math to Volume:** As $t \to T\_2$, the future ratio approaches `1`, meaning less of the final settlement rate remains uncertain. Link that shrinking uncertainty to why information traders have less room for surprise gains and hedgers have less remaining quarter risk to manage.
+> * **Date Math & `np.where`:** Convert `reference_start` with `pd.to_datetime('2026-09-16')` so `(df_sofr_sep_2026.index - reference_start).days` gives integer days before applying `np.where(df_sofr_sep_2026.index < reference_start, 0, days_elapsed 91)`.  
+> * **Percentages vs. Decimals:** A rate like `3.6375%` equals `0.036375` in dollar interest calculations (`$1,000,000 * 0.036375 * (91 / 360) = $9,194.79`). Adding `$81.25` in futures margin gain gives `$9,276.04`, which annualizes to `3.67%` (`(9276.04 / 1000000) * (360 / 91)`), matching the March 10 implied rate (`100 - 96.3300 = 3.67%`).  
+> * **Connecting Math to Volume:** As $t \to T\_2$, the future ratio approaches `1`, meaning less of the final settlement rate remains uncertain. Link that shrinking uncertainty to why information traders have less room for surprise gains and hedgers have less remaining quarter risk to manage.
 ---
 ---
 ## **Part 4: Physical Delivery & Embedded Options (`ZNM6`)**
@@ -84,8 +84,8 @@ By the end of this challenge, you will be able to:
 2. **Analytical Question:** Contrast cash settlement (`ESZ6`, `SR3U6`) with physical delivery (`ZNZ6`). Explain how the **deliverable basket**, **Conversion Factor** (6% yield standard), **Cheapest-to-Deliver (CTD)** quality option, and delivery timing option affect the short seller's choices and the long buyer's expected return relative to holding a cash 10-year Treasury note.
 ---
 >### **Hints**
-* **Check the Multiplier:** `ZNZ6` uses a `$1,000` contract multiplier (`$15.625` per `1/64` point tick), not `$50` or `$2,500.  
-* **Avoid Oversimplifying:** Rather than claiming futures always lose more than a cash Treasury bond, explain *why* the outcome is nuanced: the short can deliver eligible notes with 6.5 to 10 years remaining maturity (from the first day of the delivery month) and chooses both *which* bond (CTD, adjusted via Conversion Factors) and *when* within the delivery month to deliver.
+> * **Check the Multiplier:** `ZNZ6` uses a `$1,000` contract multiplier (`$15.625` per `1/64` point tick), not `$50` or `$2,500.  
+> * **Avoid Oversimplifying:** Rather than claiming futures always lose more than a cash Treasury bond, explain *why* the outcome is nuanced: the short can deliver eligible notes with 6.5 to 10 years remaining maturity (from the first day of the delivery month) and chooses both *which* bond (CTD, adjusted via Conversion Factors) and *when* within the delivery month to deliver.
 ---
 ---
 ## Part 5: Cross-Contract Synthesis & Deliverable##
