@@ -24,16 +24,19 @@ project:
   toc:
     - title: Introduction
       file: intro.md
-    - title: 'Chapter One: 🏗️ From Data Infrastructure ➡️ Market Mechanics ⚙️'
+    - title: 'Chapter One: 🏗️ From Data Infrastructure ➡️ Market Mechanics'
       children:
 #        - title: ✨ Chapter Highlights
 #          file: Chapter_One_Highlights.md
         - title: ⚔️  Conquering the MASSIVE Data Infrastructure
           file: MASSIVE_Data_Intro.md
-        - title: '🔐 + 🚰 = 🚀 Unlocking the Mainline: Deploying the Data Pipeline'
+        - title: '🔐 Unlocking the Mainline: Deploying the Data Pipeline'
           file: notebooks/MASSIVE_DATA.ipynb
-        - title:'🎓 Mastering the Mechanics: Engineering the Anonymous Market'
+        - title:'⚙️ Mastering the Mechanics: Engineering the Anonymous Market'
           file: notebooks/Future_Mechanics.ipynb
+        - title: '🎓 Capstone_DataPipeline_Settlement**Capstone Project: From Pipeline to Settlement — A Cross-Asset Futures Lab**'
+          file: Capstone_DataPipeline_Settlement.md
+
         - title: 📝 Chapter Summary
           file: Chapter_Summary.md
         - title: Imported Functions
