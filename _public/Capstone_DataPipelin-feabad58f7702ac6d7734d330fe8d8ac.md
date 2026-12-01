@@ -29,14 +29,14 @@ To complete this challenge, you will use the modules and helper functions introd
 
 ### **Steps**
 
-**1. Imports and Instantiations**
+#### **1. Imports and Instantiations**
 - Import `financial_quant` as `fq`
 - Instantiate your data readers:
   - `massive_data` using `fq.MASSIVEReader(calls_per_minute=5)`
 ---
 >#### Setup & API Key Callout
 
-**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and f`inancial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
+>**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and f`inancial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
 
 > * **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
 
@@ -44,7 +44,7 @@ To complete this challenge, you will use the modules and helper functions introd
 ---
 
 ---
-**2.  Mark-to-Market, Margin, and. Notional Return (`ESZ6`)**
+#### **2.  Mark-to-Market, Margin, and. Notional Return (`ESZ6`)**
 
 - Daily & Cumulative MtM  
 - Return Decomposition
@@ -52,7 +52,7 @@ To complete this challenge, you will use the modules and helper functions introd
 ---
 
 ---
-**3. SOFR Fixing Clock, Variance Decay & Hedging Math (SR3U6)**
+#### **3. SOFR Fixing Clock, Variance Decay & Hedging Math (SR3U6)**
 - Realized Fraction & Activity
 - Margin & Effective Rate Reconciliation  
 - Explain how splitting the `SOFR Index` ratio drives variance decay.
@@ -60,7 +60,7 @@ To complete this challenge, you will use the modules and helper functions introd
 ---
 
 ---
-**4. Physical Delivery & Embedded Options (`ZNM6`)**
+#### **4. Physical Delivery & Embedded Options (`ZNM6`)**
 
 
 - MtM Ledger (daily margin changes and total cumulative margin P&L)  
@@ -68,7 +68,7 @@ To complete this challenge, you will use the modules and helper functions introd
 ---
 
 ---
-**5. Cross-Contract Synthesis & Deliverable: Create a summary table comparing ES, SR3, and ZN**
+#### **5. Cross-Contract Synthesis & Deliverable: Create a summary table comparing ES, SR3, and ZN**
 
 - Underlying asset and settlement type
 - Contract multiplier and tick size/value
