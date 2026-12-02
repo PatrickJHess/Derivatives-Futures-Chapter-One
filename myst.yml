@@ -35,7 +35,7 @@ project:
         - title:'⚙️ Mastering the Mechanics: Engineering the Anonymous Market'
           file: notebooks/Future_Mechanics.ipynb
         - title: '🎓 Capstone_DataPipeline_Settlement— A Cross-Asset Futures Lab'
-          file: Capstone_DataPipeline_Settlement.md
+          file: Capstone Data Pipeline.md
 
         - title: 📝 Chapter Summary
           file: Chapter_Summary.md

@@ -75,3 +75,9 @@ To complete this challenge, you will use the modules and helper functions introd
 - Primary risk or pricing driver
 - Prepare a concise 1-page research memo synthesizing your findings.
 ---
+
+:::{dropdown} 🔑 Here Is A Solution (Click to Expand)
+
+```{include} Chapter_One.md
+
+:::
