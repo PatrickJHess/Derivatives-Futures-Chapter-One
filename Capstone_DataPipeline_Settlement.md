@@ -34,14 +34,14 @@ To complete this challenge, you will use the modules and helper functions introd
 - Instantiate your data readers:
   - `massive_data` using `fq.MASSIVEReader(calls_per_minute=5)`
 ---
->#### Setup & API Key Callout
+:::{note} Setup & API Key Callout
 
->**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and `financial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
+**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()` is defined and `financial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
 
-> * **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
+* **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
 
-> * **Architectural Parallel `(FredReader)`** Keep your coding and calculations focused on `MASSIVEReader` for this capstone, but note that `FredReader` shares the same `fq` initialization, local caching, vaulted key handling, and `clear_cache()` design pattern.
----
+* **Architectural Parallel `(FredReader)`**: Keep your coding and calculations focused on `MASSIVEReader` for this capstone, but note that `FredReader` shares the same `fq` initialization, local caching, vaulted key handling, and `clear_cache()` design pattern.
+:::
 
 ---
 #### **2.  Mark-to-Market, Margin, and. Notional Return (`ESZ6`)**
