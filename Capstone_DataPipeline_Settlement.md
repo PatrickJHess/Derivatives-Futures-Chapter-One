@@ -15,16 +15,16 @@ The starting and ending dates are November 1 and Deceember 15 2026.
 
 By the end of this challenge, you will be able to:
 
- * **Initialize `financial_quant` (`fq`) and `MASSIVEReader`:** cleanly while leveraging local caching, 50,000-row pagination/resumption, isolated frequency caches, and `clear_cache()` guardrails.
- * **Compute daily and cumulative Mark-to-Market (MtM):** margin flows for `ESZ6` and distinguish futures return relative to notional exposure vs. posted margin and cash index return.
- * **Model the 91-day SOFR reference quarter:** clock, plot volume against realized progress, reconcile futures P&L with cash interest to verify hedging rate lock-in, and explain variance decay.
- * **Calculate daily and cumulative MtM:** flows for `ZNZ6` and analyze physical delivery vs. cash settlement, including the deliverable basket, Conversion Factor, and Cheapest-to-Deliver (CTD) optionality.
- * **Synthesize contract specifications and economic mechanics:** across `ES`, `SR3`, and `ZN` 
+ * **Initialize `financial_quant` (`fq`) and `MASSIVEReader`** cleanly while leveraging local caching, 50,000-row pagination/resumption, isolated frequency caches, and `clear_cache()` guardrails.
+ * **Compute daily and cumulative Mark-to-Market (MtM)** margin flows for `ESZ6` and distinguish futures return relative to notional exposure vs. posted margin and cash index return.
+ * **Model the 91-day SOFR reference quarter** clock, plot volume against realized progress, reconcile futures P&L with cash interest to verify hedging rate lock-in, and explain variance decay.
+ * **Calculate daily and cumulative MtM** flows for `ZNZ6` and analyze physical delivery vs. cash settlement, including the deliverable basket, Conversion Factor, and Cheapest-to-Deliver (CTD) optionality.
+ * **Synthesize contract specifications and economic mechanics** across `ES`, `SR3`, and `ZN` 
 ---
 
 ### **🛠️ The Starting Point**
 
-To complete this challenge, you will use the modules and helper functions introduced earlier in this notebook.
+To complete this challenge, you will use the modules and helper functions introduced in this Chapter.
 
 
 ### **Steps**
@@ -36,7 +36,7 @@ To complete this challenge, you will use the modules and helper functions introd
 ---
 >#### Setup & API Key Callout
 
->**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and f`inancial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
+>**What the Setup Snippet Does**: `urllib.request.urlopen(updater_url).read().decode('utf-8')` downloads `fq_updater.py` from GitHub as plain text, and `exec(...)` executes that code in your current notebook session so `import_financial_quant()`is defined and `financial_quant` dependencies stay aligned across environments. Only run remote `exec(...)` code from sources you trust.
 
 > * **Saving Your API Key Safely:** Never paste your 32-character MASSIVE API key directly into code cells. Follow the prompt when initializing `fq.MASSIVEReader()`—using Colab's Secrets (🔑) sidebar on Google Colab or the secure prompt locally—so your key is vaulted safely rather than exposed in notebook code.
 
